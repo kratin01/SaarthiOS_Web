@@ -432,18 +432,33 @@ export interface MonthReview {
   isCurrent: boolean;
   currency: string;
   daysCovered: number;
+  daysInMonth?: number;
   money: {
     total: number;
     transactions: number;
     dailyAverage: number;
+    averageTransaction?: number;
+    projectedTotal?: number | null;
     budget: number | null;
     budgetUsedPct: number | null;
     noSpendDays: number;
     longestNoSpend: { from: string; to: string; days: number } | null;
     busiestDay: { date: string; amount: number } | null;
     biggest: { amount: number; label: string; merchant: string; category: string; date: string } | null;
-    categories: { category: string; amount: number; share: number }[];
+    topExpenses?: { amount: number; label: string; merchant: string; category: string; date: string }[];
+    categories: {
+      category: string;
+      amount: number;
+      share: number;
+      previousAmount?: number;
+      changePct?: number | null;
+    }[];
     regular: { merchant: string; count: number; amount: number } | null;
+    topMerchants?: { merchant: string; count: number; amount: number; share: number }[];
+    byDay?: { date: string; amount: number; transactions: number }[];
+    byWeek?: { week: number; label: string; from: string; to: string; amount: number; transactions: number }[];
+    weekendAmount?: number;
+    weekdayAmount?: number;
     weekendShare: number | null;
     viaChatShare: number | null;
     /** For a running month, the same number of days of the month before. */
@@ -457,12 +472,27 @@ export interface MonthReview {
     calorieGoal: number;
     onTargetDays: number;
     avgProtein: number;
+    avgCarbs?: number;
+    avgFat?: number;
     proteinGoal: number;
     proteinGoalDays: number;
     favourite: { name: string; count: number } | null;
+    topFoods?: { name: string; count: number }[];
+    byMealType?: { mealType: string; count: number; avgCalories: number }[];
+    byDay?: { date: string; calories: number; protein: number }[];
   };
-  investing: { total: number; count: number; topType: string | null };
-  subscriptions: { monthly: number; active: number };
+  investing: {
+    total: number;
+    count: number;
+    topType: string | null;
+    byType?: { type: string; amount: number; count: number; share: number }[];
+    savingsRate?: number | null;
+  };
+  subscriptions: {
+    monthly: number;
+    active: number;
+    items?: { name: string; monthly: number; cycle: string }[];
+  };
   agents: {
     name: string;
     icon: string;
