@@ -61,3 +61,17 @@ it('ships the actual movie, poster and timed captions', () => {
   expect(captions.startsWith('WEBVTT')).toBe(true);
   expect(captions).toContain('00:34.000');
 });
+
+it('lets visitors switch between sample entries without signing in', () => {
+  render(<MemoryRouter><LandingPage /></MemoryRouter>);
+  const button = screen.getByRole('button', { name: 'Try an example' });
+  expect(button.getAttribute('aria-expanded')).toBe('false');
+  fireEvent.click(button);
+  expect(screen.getByText('2 rotis and dal')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Auto and chai' }));
+  expect(screen.getByText('₹80')).toBeTruthy();
+  expect(screen.getByText('₹40')).toBeTruthy();
+  expect(screen.queryByText('2 rotis and dal')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Hide example' }));
+  expect(screen.queryByRole('region', { name: 'Sample entry' })).toBeNull();
+});

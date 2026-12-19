@@ -13,8 +13,9 @@ export const tokenStore = {
   clear: () => localStorage.removeItem(TOKEN_KEY)
 };
 
+const apiRoot = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
 export const http = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL ?? ''}/api`,
+  baseURL: apiRoot.endsWith('/api') ? apiRoot : `${apiRoot}/api`,
   timeout: 60_000
 });
 

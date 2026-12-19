@@ -84,6 +84,7 @@ const PROMISES = [
 
 export function LandingPage() {
   const { theme, toggle } = useTheme();
+  const [showExample, setShowExample] = useState(false);
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
@@ -126,12 +127,24 @@ export function LandingPage() {
               <Link to="/register" className="btn-primary px-4 py-2.5">
                 Get started
               </Link>
-              <Link to="/login" className="btn-ghost hidden px-4 py-2.5 sm:inline-flex">
+              <button
+                type="button"
+                className="btn-ghost px-4 py-2.5"
+                aria-expanded={showExample}
+                aria-controls="sample-entry"
+                onClick={() => setShowExample(open => !open)}
+              >
+                {showExample ? 'Hide example' : 'Try an example'}
+              </button>
+              <Link to="/login" className="btn-quiet hidden px-4 py-2.5 sm:inline-flex">
                 I already have an account
               </Link>
             </div>
           </div>
 
+          <div id="sample-entry" hidden={!showExample}>
+            {showExample && <SampleEntry />}
+          </div>
           <ProductFilm />
         </section>
 
@@ -242,6 +255,62 @@ export function LandingPage() {
         </div>
       </footer>
     </div>
+  );
+}
+
+const examples = [
+  {
+    label: 'Lunch',
+    message: 'Lunch mein do roti aur dal khayi, ₹150 lage.',
+    entries: [
+      { label: 'Food expense', value: '₹150', icon: WalletIcon },
+      { label: 'Lunch', value: '2 rotis and dal', icon: LeafIcon }
+    ]
+  },
+  {
+    label: 'Auto and chai',
+    message: 'I paid ₹80 for an auto and ₹40 for chai.',
+    entries: [
+      { label: 'Travel expense', value: '₹80', icon: WalletIcon },
+      { label: 'Food expense', value: '₹40', icon: WalletIcon }
+    ]
+  }
+];
+
+function SampleEntry() {
+  const [selected, setSelected] = useState(0);
+  const example = examples[selected];
+
+  return (
+    <section aria-label="Sample entry" className="mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs font-medium text-muted">Sample data · Nothing is saved</span>
+        <div className="flex gap-1 rounded-xl bg-canvas p-1" role="group" aria-label="Choose an example">
+          {examples.map(({ label }, index) => (
+            <button
+              type="button"
+              key={label}
+              className={`${index === selected ? 'btn-primary' : 'btn-quiet'} px-3 py-1.5 text-xs`}
+              aria-pressed={index === selected}
+              onClick={() => setSelected(index)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p className="my-4 text-base font-medium">{example.message}</p>
+        <dl className="divide-y divide-line rounded-xl border border-line bg-canvas px-3">
+          {example.entries.map(({ label, value, icon: Icon }) => (
+            <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm" key={label}>
+              <dt className="flex items-center gap-2 text-muted"><Icon className="h-4 w-4" />{label}</dt>
+              <dd className="font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
 

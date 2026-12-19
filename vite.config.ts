@@ -13,7 +13,7 @@ export default defineConfig({
     port: 5173,
     // Calls to /api are forwarded to the Node server, so no CORS in development.
     proxy: {
-      '/api': { target: 'http://localhost:5000', changeOrigin: true }
+      '/api': { target: process.env.DEV_API_TARGET || 'http://127.0.0.1:5000', changeOrigin: true }
     }
   },
   build: {
@@ -32,4 +32,3 @@ export default defineConfig({
     environment: 'jsdom'
   }
 });
-
